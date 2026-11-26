@@ -42,7 +42,6 @@ export async function GET() {
   </url>
   <url>
     <loc>${baseUrl}/about</loc>
-    <lastmod>${homeLastmod}</lastmod>
   </url>
   ${postUrls}
   ${tagUrls}
