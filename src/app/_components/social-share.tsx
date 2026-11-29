@@ -10,7 +10,7 @@ import { Post } from "@/interfaces/post";
 import { getAuthor } from "@/lib/author";
 import { useEffect, useState } from "react";
 
-export default function SocialShare({ post }: { post: Post }) {
+export default function SocialShare({ post }: { post: Pick<Post, "title"> }) {
   const author = getAuthor();
   const [postUrl, setPostUrl] = useState("");
   const [copied, setCopied] = useState(false);

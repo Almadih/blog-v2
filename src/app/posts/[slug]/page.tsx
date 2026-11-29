@@ -73,7 +73,7 @@ export default async function BlogPost({ params }: { params: Params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }}
       />
-      <Header showShare post={post} />
+      <Header showShare post={{ title: post.title }} />
 
       <main id="main-content" tabIndex={-1} className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="max-w-3xl mx-auto">
@@ -189,6 +189,7 @@ export async function generateMetadata({
     description,
     alternates: {
       canonical: `/posts/${post.slug}`,
+      types: { "text/markdown": `/posts/${post.slug}.md` },
     },
     openGraph: {
       title: socialTitle,

@@ -7,7 +7,8 @@ import SocialShare from "./social-share";
 interface HeaderProps {
   isHome?: boolean;
   showShare?: boolean;
-  post?: Post;
+  /** Only the title crosses to the client; the full post would ship its whole body. */
+  post?: Pick<Post, "title">;
 }
 
 export default function Header({
