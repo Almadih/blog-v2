@@ -20,6 +20,10 @@ const nextConfig = {
       r("/tags/google-cloud", "/tags/cloud-functions"),
     ];
   },
+  async rewrites() {
+    // Markdown copy of each post for AI agents (src/app/md/[slug]/route.ts).
+    return [{ source: "/posts/:slug.md", destination: "/md/:slug" }];
+  },
   async headers() {
     return [
       {
